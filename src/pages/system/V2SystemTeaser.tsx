@@ -43,7 +43,7 @@ const V2SystemTeaser = () => {
 
         <div className="mt-10 flex justify-center gap-3">
           <Button asChild size="lg">
-            <Link to="/v1welcome">Start with V1 today</Link>
+            <Link to="/">Start with V1 today</Link>
           </Button>
         </div>
       </main>

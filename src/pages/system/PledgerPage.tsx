@@ -33,7 +33,7 @@ const PledgerPage = () => {
             />
             <div className="relative container mx-auto px-4 py-10 md:py-14">
               <Link
-                to="/v1welcome"
+                to="/"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -170,7 +170,7 @@ const PledgerPage = () => {
                   variant="outline"
                   className="h-11 rounded-full border-white/40 bg-transparent px-8 font-bold text-white hover:bg-white/10 hover:text-white"
                 >
-                  <Link to="/v1welcome">Return to landing</Link>
+                  <Link to="/">Return to landing</Link>
                 </Button>
               </div>
             </div>

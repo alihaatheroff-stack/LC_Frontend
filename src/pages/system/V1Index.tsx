@@ -4,7 +4,7 @@ import { SYSTEM_FEATURES } from "./systemFeatures";
 
 export default function V1Index() {
   const items = [
-    { label: "Intro / Welcome", to: "/v1welcome" },
+    { label: "Intro / Welcome", to: "/" },
     ...SYSTEM_FEATURES.map((f) => ({ label: `${f.number}. ${f.navLabel}`, to: `/v1system/feature/${f.slug}` })),
     { label: "A-Z Testimony", to: "/v1system/a-z-testimony" },
     { label: "Contact", to: "/v1system/contact" },

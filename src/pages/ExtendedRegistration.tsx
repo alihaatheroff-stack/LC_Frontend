@@ -521,8 +521,8 @@ const ExtendedRegistration = () => {
       setTimeout(() => confetti({ particleCount: 100, spread: 120, origin: { y: 0.4 } }), 300);
 
       toast.success("🎉 Registration completed! Welcome to the movement.");
-      // Post-register landing (v1welcome) per product brief
-      setTimeout(() => navigate("/v1welcome"), 1500);
+      // Post-register landing (/) per product brief
+      setTimeout(() => navigate("/"), 1500);
     } catch (error: any) {
       toast.error(error.message);
     } finally {

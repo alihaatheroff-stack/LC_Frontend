@@ -27,7 +27,7 @@ export function DonationCheckoutDialog({ open, onOpenChange }: Props) {
       body: {
         amountInCents: finalAmount * 100,
         environment: getStripeEnvironment(),
-        returnUrl: `${window.location.origin}/v1welcome?donation=success&session_id={CHECKOUT_SESSION_ID}`,
+        returnUrl: `${window.location.origin}/?donation=success&session_id={CHECKOUT_SESSION_ID}`,
         ...(user?.email && { customerEmail: user.email }),
         ...(user?.id && { userId: user.id }),
       },

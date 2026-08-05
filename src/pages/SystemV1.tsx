@@ -2043,7 +2043,7 @@ const SystemV1Header = ({
                 key={item.id}
                 onClick={() => {
                   if (item.id === "intro") {
-                    navigate("/v1welcome");
+                    navigate("/");
                   } else {
                     setActive(item.id as StepId);
                     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2090,7 +2090,7 @@ const SystemV1Header = ({
                 onClick={async () => {
                   await supabase.auth.signOut();
                   toast.success("Signed out");
-                  navigate("/v1welcome");
+                  navigate("/");
                 }}
               >
                 <LogOut className="h-4 w-4 mr-2" /> Sign Out

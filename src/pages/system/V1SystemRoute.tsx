@@ -5,7 +5,7 @@ import SystemV1 from "@/pages/SystemV1";
 
 /**
  * /v1system/:username
- * - Unauthenticated visitors are redirected to /v1welcome (the landing).
+ * - Unauthenticated visitors are redirected to / (the landing).
  * - Authenticated users whose username doesn't match the URL are redirected to their own.
  * - Otherwise renders the SystemV1 workspace.
  */
@@ -65,7 +65,7 @@ const V1SystemRoute = () => {
       </div>
     );
   }
-  if (state.kind === "anon") return <Navigate to="/v1welcome" replace />;
+  if (state.kind === "anon") return <Navigate to="/" replace />;
   if (state.kind === "redirect") return <Navigate to={state.to} replace />;
   return <SystemV1 />;
 };

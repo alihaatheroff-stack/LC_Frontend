@@ -69,9 +69,24 @@ function isInsidePledgeDialog(el: EventTarget | null): boolean {
   if (!(el instanceof Element)) return false;
   return Boolean(
     el.closest(
-      '[role="dialog"], [data-radix-dialog-content], [data-radix-dialog-overlay], [data-radix-popper-content-wrapper]'
+      '[role="dialog"], [data-radix-dialog-content], [data-radix-dialog-overlay]'
     )
   );
+}
+
+/** Site chrome: sticky `<header>` + portaled menus opened from it (not platform page UI). */
+function isInsideSiteHeader(el: EventTarget | null): boolean {
+  if (!(el instanceof Element)) return false;
+  if (el.closest("header")) return true;
+  // Dropdown / nav menus portal outside <header>; allow them when opened from header.
+  if (
+    el.closest(
+      "[data-radix-popper-content-wrapper], [data-radix-dropdown-menu-content], [data-radix-navigation-menu-viewport], [role='menu']"
+    )
+  ) {
+    return Boolean(document.querySelector("header [data-state='open']"));
+  }
+  return false;
 }
 
 function isInteractiveTarget(el: EventTarget | null): boolean {
@@ -97,14 +112,16 @@ function resolvePathname(url: string | URL | null | undefined): string | null {
 /**
  * For signed-out / non-registered visitors on dedicated platform pages:
  * - open Pledge Commitment after 20s (once per session)
- * - open it when they click / use any page functionality (incl. cursor-pointer cards)
- * - block client-side navigations (e.g. navigate("/groups")) and show pledge instead
+ * - open it when they click / use platform page functionality (incl. cursor-pointer cards)
+ * - block client-side navigations from page content and show pledge instead
+ * - header / nav chrome stays normal (routes work, no pledge popup)
  */
 const PlatformGuestPledgePrompt = () => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [isGuest, setIsGuest] = useState<boolean | null>(null);
   const pathnameRef = useRef(pathname);
+  const allowHeaderNavRef = useRef(false);
 
   useEffect(() => {
     pathnameRef.current = pathname;
@@ -152,9 +169,24 @@ const PlatformGuestPledgePrompt = () => {
       sessionStorage.setItem(SESSION_KEY, "1");
     };
 
+    const markHeaderInteraction = (target: EventTarget | null) => {
+      if (isInsideSiteHeader(target)) {
+        allowHeaderNavRef.current = true;
+      }
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      markHeaderInteraction(e.target);
+    };
+
     const blockAndPrompt = (e: Event) => {
       if (isInsidePledgeDialog(e.target)) return;
+      if (isInsideSiteHeader(e.target)) {
+        allowHeaderNavRef.current = true;
+        return;
+      }
       if (!isInteractiveTarget(e.target)) return;
+      allowHeaderNavRef.current = false;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -163,6 +195,10 @@ const PlatformGuestPledgePrompt = () => {
 
     const onFocusIn = (e: FocusEvent) => {
       if (isInsidePledgeDialog(e.target)) return;
+      if (isInsideSiteHeader(e.target)) {
+        allowHeaderNavRef.current = true;
+        return;
+      }
       if (!(e.target instanceof Element)) return;
       if (!e.target.matches("input, select, textarea, [contenteditable='true']")) return;
       (e.target as HTMLElement).blur();
@@ -172,6 +208,10 @@ const PlatformGuestPledgePrompt = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Enter" && e.key !== " ") return;
       if (isInsidePledgeDialog(e.target)) return;
+      if (isInsideSiteHeader(e.target)) {
+        allowHeaderNavRef.current = true;
+        return;
+      }
       if (!isInteractiveTarget(e.target)) return;
       e.preventDefault();
       e.stopPropagation();
@@ -179,7 +219,8 @@ const PlatformGuestPledgePrompt = () => {
       openPledge();
     };
 
-    // Block SPA navigations (Card onClick → navigate("/groups"), etc.)
+    // Block SPA navigations from page content (Card onClick → navigate("/groups"), etc.)
+    // Allow navigations that started from the site header / its menus.
     const originalPushState = history.pushState.bind(history);
     const originalReplaceState = history.replaceState.bind(history);
 
@@ -189,22 +230,32 @@ const PlatformGuestPledgePrompt = () => {
       return nextPath !== pathnameRef.current;
     };
 
-    history.pushState = function pushStateGuarded(data, unused, url) {
+    const guardNav = (
+      original: typeof history.pushState,
+      data: unknown,
+      unused: string,
+      url?: string | URL | null
+    ) => {
       if (shouldBlockNav(url)) {
+        if (allowHeaderNavRef.current) {
+          allowHeaderNavRef.current = false;
+          return original(data, unused, url);
+        }
         openPledge();
         return;
       }
-      return originalPushState(data, unused, url);
+      return original(data, unused, url);
+    };
+
+    history.pushState = function pushStateGuarded(data, unused, url) {
+      return guardNav(originalPushState, data, unused, url);
     };
 
     history.replaceState = function replaceStateGuarded(data, unused, url) {
-      if (shouldBlockNav(url)) {
-        openPledge();
-        return;
-      }
-      return originalReplaceState(data, unused, url);
+      return guardNav(originalReplaceState, data, unused, url);
     };
 
+    document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("click", blockAndPrompt, true);
     document.addEventListener("submit", blockAndPrompt, true);
     document.addEventListener("focusin", onFocusIn, true);
@@ -213,6 +264,7 @@ const PlatformGuestPledgePrompt = () => {
     return () => {
       history.pushState = originalPushState;
       history.replaceState = originalReplaceState;
+      document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("click", blockAndPrompt, true);
       document.removeEventListener("submit", blockAndPrompt, true);
       document.removeEventListener("focusin", onFocusIn, true);

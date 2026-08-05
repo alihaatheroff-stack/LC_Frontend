@@ -62,7 +62,7 @@ export const V1SystemPublicHeader = () => {
   }, []);
 
   const stepItems = [
-    { id: "intro", label: "Intro", to: "/v1welcome" },
+    { id: "intro", label: "Intro", to: "/" },
     ...SYSTEM_FEATURES.map((f) => ({
       id: f.slug,
       label: `${f.number}. ${f.navLabel}`,
@@ -103,7 +103,7 @@ export const V1SystemPublicHeader = () => {
             LIFE COORDINATION
           </a>
           <Link
-            to={authed && username ? `/v1system/${username}` : "/v1welcome"}
+            to={authed && username ? `/v1system/${username}` : "/"}
             className="text-left text-xs font-semibold tracking-wide uppercase text-muted-foreground hover:text-primary transition-colors mt-0.5"
           >
             V1 SYSTEM
@@ -172,7 +172,7 @@ export const V1SystemPublicHeader = () => {
                 <DropdownMenuItem
                   onClick={async () => {
                     await supabase.auth.signOut();
-                    navigate("/v1welcome");
+                    navigate("/");
                   }}
                 >
                   <LogOut className="h-4 w-4 mr-2" /> Sign Out

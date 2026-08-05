@@ -70,7 +70,7 @@ const pageStyles = `
 `;
 
 /**
- * /v1welcome — shared landing for registered and non-registered users.
+ * / — shared landing for registered and non-registered users.
  * Features funnel + pledge / raise thermometers + urgency CTA.
  */
 

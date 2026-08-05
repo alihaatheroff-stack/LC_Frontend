@@ -8,7 +8,7 @@ const SystemFeatureDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const feature = SYSTEM_FEATURES.find((f) => f.slug === slug);
 
-  if (!feature) return <Navigate to="/v1welcome" replace />;
+  if (!feature) return <Navigate to="/" replace />;
 
   return (
     <div className="min-h-screen bg-background text-foreground">

@@ -75,7 +75,7 @@ const Auth = () => {
       }
 
       // Journey is complete — shared landing for all users
-      navigate("/v1welcome");
+      navigate("/");
     } catch (err) {
       console.error("Journey check error:", err);
       // navigate("/journey");
@@ -137,7 +137,7 @@ const Auth = () => {
       }
 
       toast.success("Welcome back!");
-      navigate("/v1welcome");
+      navigate("/");
     } catch (error: any) {
       toast.error(error.message);
     } finally {
