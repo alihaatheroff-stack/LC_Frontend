@@ -1478,15 +1478,6 @@ const ExtendedRegistration = () => {
                 ? "Submitting..."
                 : "🌱 Complete Registration & Join the Family"}
             </Button>
-            {/* TEMP: skip registration for local landing-page testing — remove before shipping */}
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => navigate("/v1welcome")}
-              className="w-full h-12 text-lg mt-3"
-            >
-              Skip (test landing)
-            </Button>
             <p className="text-center text-sm text-muted-foreground mt-3">
               By registering, you'll be connected to groups, forums, and
               resources based on your selections

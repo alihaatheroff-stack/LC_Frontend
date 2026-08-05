@@ -1,5 +1,5 @@
 const FUNDING_STATS = [
-  { value: "84", label: "Features & Platform" },
+  { value: "84", label: "Features & Platforms" },
   { value: "$500K", label: "MVP Total " },
   { value: "$1M", label: "Full Version " },
 ] as const;
@@ -22,7 +22,7 @@ const FundingVisionSection = () => {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 md:text-base">
             If all 2.4 billion Christians gave just $1 a day, revival could be achieved in a year or
-            less. MVPs at $2,000 each serve as stepping stones to test, refine, and serve the
+            less. MVPs at $5,000 each serve as stepping stones to test, refine, and serve the
             community.
           </p>
         </div>

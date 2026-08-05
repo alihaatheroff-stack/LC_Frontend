@@ -13,11 +13,13 @@ import PlatformsSystemSection from "./PlatformsSystemSection";
 import OutdoorPlatformSection from "./OutdoorPlatformSection";
 import {
   DirectoryEvolutionSection,
+  SpherePlatformSection,
+  DatingPlatformSection,
+  StreamPlatformSection,
   NewsPlatformSection,
   AppStorePlatformSection,
   TreasuryPlatformSection,
   CareerPlatformSection,
-  DatingPlatformSection,
   OfficePlatformSection,
   LearnTeachPlatformSection,
   VotingPlatformSection,
@@ -32,10 +34,6 @@ import CrisisUrgencySections from "./CrisisUrgencySections";
 import V1WelcomeClosing from "./V1WelcomeClosing";
 
 const pageStyles = `
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
 @keyframes pulseGlow {
   0%, 100% { box-shadow: 0 0 18px rgba(48, 40, 138, 0.28), 0 0 48px rgba(48, 40, 138, 0.12); }
   50% { box-shadow: 0 0 28px rgba(48, 40, 138, 0.45), 0 0 72px rgba(48, 40, 138, 0.2); }
@@ -64,6 +62,10 @@ const pageStyles = `
 @keyframes countPulse {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
+}
+@keyframes softLight {
+  0%, 100% { opacity: 0.7; box-shadow: 0 0 4px 1px rgba(52,211,153,0.55); }
+  50% { opacity: 1; box-shadow: 0 0 8px 2px rgba(52,211,153,0.95), 0 0 14px 3px rgba(16,185,129,0.6); }
 }
 `;
 
@@ -106,6 +108,7 @@ type GoalProgressBarProps = {
   tone?: "pledge" | "raised";
   showDates?: boolean;
   underlineLeftValue?: boolean;
+  underlineCenterLabel?: boolean;
   leftValueHref?: string;
 };
 
@@ -120,6 +123,7 @@ const GoalProgressBar = ({
   tone = "raised",
   showDates = true,
   underlineLeftValue = false,
+  underlineCenterLabel = false,
   leftValueHref,
 }: GoalProgressBarProps) => {
   const fillPct = Math.min(100, Math.max(percent, percent > 0 ? 1.5 : 0));
@@ -129,9 +133,12 @@ const GoalProgressBar = ({
       ? "from-indigo-400 via-primary to-indigo-800"
       : "from-indigo-300 via-primary to-indigo-900";
 
-  const leftValueClassName = `text-base md:text-xl font-black tracking-tight tabular-nums leading-none mt-1 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]${
+  const valueClassName =
+    "text-base md:text-xl font-black tracking-tight tabular-nums leading-none mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]";
+  const leftValueClassName = `${valueClassName} text-white${
     underlineLeftValue ? " underline underline-offset-4 decoration-2" : ""
   }${leftValueHref ? " hover:text-indigo-200 transition-colors cursor-pointer" : ""}`;
+  const sideValueClassName = `${valueClassName} text-indigo-200`;
 
   return (
     <div className="w-full">
@@ -149,22 +156,22 @@ const GoalProgressBar = ({
           )}
         </div>
         {centerLabel && centerValue ? (
-          <div className="text-center hidden sm:block shrink-0">
-            <div className="text-[8px] uppercase tracking-[0.18em] text-white/90 font-bold leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+          <div className="text-center hidden sm:flex shrink-0 self-stretch flex-col justify-between">
+            <div
+              className={`text-[8px] uppercase tracking-[0.18em] text-white/90 font-bold leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]${
+                underlineCenterLabel ? " underline underline-offset-2 decoration-2" : ""
+              }`}
+            >
               {centerLabel}
             </div>
-            <div className="text-sm font-black text-indigo-200 tabular-nums leading-none mt-1 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
-              {centerValue}
-            </div>
+            <div className={sideValueClassName}>{centerValue}</div>
           </div>
         ) : null}
         <div className="text-right min-w-0">
           <div className="text-[8px] uppercase tracking-[0.18em] text-white font-bold leading-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
             {rightLabel}
           </div>
-          <div className="text-base md:text-xl font-black tracking-tight text-indigo-200 tabular-nums leading-none mt-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-            {rightValue}
-          </div>
+          <div className={sideValueClassName}>{rightValue}</div>
         </div>
       </div>
 
@@ -285,7 +292,7 @@ const CountdownBar = () => {
         ))}
       </div>
       <p className="mt-1.5 text-center text-[11px] font-semibold drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)] leading-tight">
-        <span className="text-white">Be part of the movement — </span>
+        <span className="text-white">Be part of the Civilization — </span>
         <span className="text-indigo-200">donate before the clock hits zero.</span>
       </p>
     </div>
@@ -309,192 +316,172 @@ const V1Welcome = () => {
           <Header />
 
           <MainLayout skipProvider>
-          {/* HERO — tight above-the-fold stack */}
-          <section className="relative min-h-[calc(100svh-10rem)] overflow-hidden flex flex-col pt-10">
-            <div aria-hidden className="absolute inset-0">
-              <img
-                src="/v1welcome-hero-bg.png"
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,transparent_25%,rgba(0,0,0,0.4)_100%)]" />
-            </div>
-
-            <div className="relative flex-1 flex flex-col justify-center container mx-auto px-3 py-3 text-center">
-              <div className="mx-auto w-full max-w-3xl rounded-2xl border border-white/30 bg-gradient-to-b from-white/20 via-white/[0.10] to-black/40 px-3 py-3 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_50px_-20px_rgba(0,0,0,0.7)] md:px-6 md:py-4 space-y-1.5 md:space-y-2">
-              <div style={{ animation: "heroRise 0.6s cubic-bezier(.2,.8,.2,1) both" }}>
-                <h1 className="font-display text-[clamp(1.5rem,4.2vw,2.4rem)] font-black leading-none tracking-tight text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]">
-                  2.4 Billion Christians
-                </h1>
-                <p className="mt-1 font-display text-xs md:text-base text-white italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">
-                  All church demographics
-                </p>
-                <p className="mt-1 text-[9px] md:text-[11px] text-indigo-200 tracking-[0.16em] uppercase font-extrabold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">
-                  84+ alternative features and platforms
-                </p>
-              </div>
-
-              <div
-                className="flex items-center justify-center gap-2"
-                style={{ animation: "heroRise 0.6s cubic-bezier(.2,.8,.2,1) 0.05s both" }}
-              >
-                <a
-                  href="https://crowdfunnding.wixsite.com/viiievolution"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-primary/90 px-3 py-1 text-[9px] uppercase tracking-[0.12em] text-white font-bold shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-white"
-                    style={{ animation: "blink 2.4s ease-in-out infinite" }}
-                  />
-                  Explainer
-                </a>
-                <a
-                  href="https://www.lifecoordination.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-zinc-900/90 px-3 py-1 text-[9px] uppercase tracking-[0.12em] text-white font-bold shadow-[0_4px_14px_rgba(0,0,0,0.45)]"
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-primary"
-                    style={{ animation: "blink 2.4s ease-in-out infinite 1.2s" }}
-                  />
-                  Live
-                </a>
-              </div>
-
-              <div
-                className="w-full max-w-xl mx-auto space-y-2"
-                style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.08s both" }}
-              >
-                <GoalProgressBar
-                  leftLabel="Pledger's"
-                  leftValue="1 / 2.4B"
-                  rightLabel="Goal"
-                  rightValue="2.4B+"
-                  percent={(1 / 2_400_000_000) * 100}
-                  centerLabel="Progress"
-                  centerValue="≈0%"
-                  tone="pledge"
-                  showDates={false}
-                  underlineLeftValue
-                  leftValueHref="/pledger"
+            {/* HERO — tight above-the-fold stack */}
+            <section className="relative min-h-[calc(100svh-10rem)] overflow-hidden flex flex-col pt-10">
+              <div aria-hidden className="absolute inset-0">
+                <img
+                  src="/v1welcome-hero-bg.png"
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
-                <GoalProgressBar
-                  leftLabel="Raised"
-                  leftValue="$0.00"
-                  rightLabel="Goal"
-                  rightValue="$1M"
-                  percent={0}
-                  centerLabel="Progress"
-                  centerValue="0%"
-                  tone="raised"
-                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/50" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,transparent_25%,rgba(0,0,0,0.4)_100%)]" />
               </div>
 
-              <div
-                className="flex flex-nowrap max-w-2xl mx-auto gap-1.5 md:gap-2"
-                style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.1s both" }}
-              >
-                {STATS.map((s) => (
-                  <div
-                    key={s.label}
-                    className="flex-1 min-w-0 rounded-xl border border-white/35 bg-white/[0.07] px-1.5 py-2 md:px-2 md:py-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_14px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-white/55 hover:bg-white/[0.12]"
-                  >
-                    <div className="text-lg md:text-xl font-black text-white whitespace-nowrap tabular-nums leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-                      {s.value}
-                    </div>
-                    <div className="mt-1.5 text-[7px] md:text-[9px] uppercase tracking-[0.08em] text-indigo-100/90 font-semibold whitespace-nowrap leading-tight drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)]">
-                      {s.label}
-                    </div>
+              <div className="relative flex-1 flex flex-col justify-center container mx-auto px-3 py-3 text-center">
+                <div className="mx-auto w-full max-w-3xl rounded-2xl border border-white/30 bg-gradient-to-b from-white/20 via-white/[0.10] to-black/40 px-3 py-3 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_20px_50px_-20px_rgba(0,0,0,0.7)] md:px-6 md:py-4 space-y-1.5 md:space-y-2">
+                  <div style={{ animation: "heroRise 0.6s cubic-bezier(.2,.8,.2,1) both" }}>
+                    <h1 className="font-display text-[clamp(1.5rem,4.2vw,2.4rem)] font-black leading-none tracking-tight text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)]">
+                      2.4B+ For Jesus
+                    </h1>
+                    <p className="mt-1 font-display text-xs md:text-base text-white italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">
+                      All Church Demographics
+                    </p>
+                    <p className="mt-1 text-[9px] md:text-[11px] text-indigo-200 tracking-[0.16em] uppercase font-extrabold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">
+                      84+ alternative features and platforms
+                    </p>
                   </div>
-                ))}
-              </div>
 
-              <div
-                className="flex items-center justify-center gap-2.5"
-                style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.12s both" }}
-              >
-                <Button
-                  size="sm"
-                  onClick={() => setDonateOpen(true)}
-                  className="h-9 bg-primary hover:bg-primary/90 text-white text-xs font-bold px-5 shadow-[0_8px_22px_rgba(0,0,0,0.45)] ring-1 ring-white/30"
-                >
-                  Donate with card
-                </Button>
-                <Button
-                  asChild
-                  size="sm"
-                  className="h-9 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold px-5 shadow-[0_8px_22px_rgba(0,0,0,0.45)] ring-1 ring-white/30"
-                >
-                  <a
-                    href="https://www.paypal.com/donate/?hosted_button_id=SZ74UJHNGVBN4"
-                    target="_blank"
-                    rel="noreferrer"
+                  <div
+                    className="w-full max-w-xl mx-auto space-y-2"
+                    style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.08s both" }}
                   >
-                    Donate with PayPal
-                  </a>
-                </Button>
-              </div>
+                    <GoalProgressBar
+                      leftLabel="Pledger's"
+                      leftValue="1 / 2.4B"
+                      rightLabel="Goal"
+                      rightValue="2.4B+"
+                      percent={(1 / 2_400_000_000) * 100}
+                      centerLabel="Soul Pledge"
+                      centerValue="0%"
+                      tone="pledge"
+                      showDates={false}
+                      underlineLeftValue
+                      underlineCenterLabel
+                      leftValueHref="/pledger"
+                    />
+                    <GoalProgressBar
+                      leftLabel="Raised"
+                      leftValue="$0.00"
+                      rightLabel="Goal"
+                      rightValue="$1M"
+                      percent={0}
+                      centerLabel="Tithe Pledge"
+                      centerValue="0%"
+                      tone="raised"
+                      underlineCenterLabel
+                    />
+                  </div>
 
-              <div style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.14s both" }}>
-                <CountdownBar />
-              </div>
-              </div>
-            </div>
-          </section>
-
-          <LiveUrgencyStats />
-          <FeaturesPlatformsGrid />
-          <PlatformsSystemSection onPledge={() => setPledgeSelectOpen(true)} />
-          <OutdoorPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <DirectoryEvolutionSection onPledge={() => setPledgeSelectOpen(true)} />
-          <NewsPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <AppStorePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <TreasuryPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <CareerPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <DatingPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <OfficePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <LearnTeachPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <VotingPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <DataBankPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <CloudServicePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <SecurityPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-          <ArtificialIntelligencePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
-
-          <FundingVisionSection />
-
-          <section className="relative isolate overflow-hidden bg-white py-10 md:py-12 border-b border-zinc-200/80">
-            <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgba(48,40,138,0.07),transparent_55%)]" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_50%_100%,rgba(15,23,42,0.03),transparent_50%)]" />
-            </div>
-            <div className="relative container mx-auto px-4">
-              <PledgeCommitmentDialog onPledge={() => setPledgeSelectOpen(true)} />
-              <div className="mt-7 md:mt-8 w-full max-w-4xl overflow-hidden rounded-2xl border-2 border-zinc-400 bg-gradient-to-b from-white to-primary/5/60 shadow-[0_12px_36px_-20px_rgba(15,23,42,0.35)]">
-                <div className="flex flex-nowrap divide-x-2 divide-zinc-400">
-                  {STATS.map((s) => (
-                    <div
-                      key={s.label}
-                      className="group flex-1 min-w-0 px-2 py-5 text-left transition-colors duration-200 hover:bg-primary/5"
+                  <div
+                    className="flex items-center justify-center gap-2.5"
+                    style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.1s both" }}
+                  >
+                    <Button
+                      size="sm"
+                      onClick={() => setDonateOpen(true)}
+                      className="h-9 bg-primary hover:bg-primary/90 text-white text-xs font-bold px-5 shadow-[0_8px_22px_rgba(0,0,0,0.45)] ring-1 ring-white/30"
                     >
-                      <div className="font-display text-2xl md:text-3xl font-black text-primary whitespace-nowrap tabular-nums leading-none tracking-tight transition-transform duration-200 group-hover:scale-105">
-                        {s.value}
+                      Donate with card
+                    </Button>
+                    <Button
+                      asChild
+                      size="sm"
+                      className="h-9 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold px-5 shadow-[0_8px_22px_rgba(0,0,0,0.45)] ring-1 ring-white/30"
+                    >
+                      <a
+                        href="https://www.paypal.com/donate/?hosted_button_id=SZ74UJHNGVBN4"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Donate with PayPal
+                      </a>
+                    </Button>
+                  </div>
+
+                  <div style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.12s both" }}>
+                    <CountdownBar />
+                  </div>
+
+                  <div
+                    className="flex flex-nowrap max-w-2xl mx-auto gap-1.5 md:gap-2"
+                    style={{ animation: "heroRise 0.65s cubic-bezier(.2,.8,.2,1) 0.14s both" }}
+                  >
+                    {STATS.map((s) => (
+                      <div
+                        key={s.label}
+                        className="relative flex-1 min-w-0 rounded-xl border border-white/35 bg-white/[0.07] px-1.5 py-2 md:px-2 md:py-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_14px_rgba(0,0,0,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-white/55 hover:bg-white/[0.12]"
+                      >
+                        <span
+                          className="pointer-events-none absolute left-1.5 top-1.5 z-10 inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 ring-1 ring-emerald-200/60"
+                          style={{ animation: "softLight 2.8s ease-in-out infinite" }}
+                        />
+                        <div className="text-lg md:text-xl font-black text-white whitespace-nowrap tabular-nums leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] underline underline-offset-4 decoration-2">
+                          {s.value}
+                        </div>
+                        <div className="mt-1.5 text-[7px] md:text-[9px] uppercase tracking-[0.08em] text-indigo-100/90 font-semibold whitespace-nowrap leading-tight drop-shadow-[0_1px_5px_rgba(0,0,0,0.95)]">
+                          {s.label}
+                        </div>
                       </div>
-                      <div className="mt-2 text-[8px] md:text-[10px] uppercase tracking-[0.12em] text-zinc-600 font-semibold whitespace-nowrap leading-none">
-                        {s.label}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <CrisisUrgencySections />
-          <V1WelcomeClosing onPledge={() => setPledgeSelectOpen(true)} />
+            <LiveUrgencyStats />
+            <FeaturesPlatformsGrid />
+            <PlatformsSystemSection onPledge={() => setPledgeSelectOpen(true)} />
+            <OutdoorPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <DirectoryEvolutionSection onPledge={() => setPledgeSelectOpen(true)} />
+            <SpherePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <DatingPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <StreamPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <NewsPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <AppStorePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <TreasuryPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <CareerPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <OfficePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <LearnTeachPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <VotingPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <DataBankPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <CloudServicePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <SecurityPlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+            <ArtificialIntelligencePlatformSection onPledge={() => setPledgeSelectOpen(true)} />
+
+            <FundingVisionSection />
+
+            <section className="relative isolate overflow-hidden bg-white py-10 md:py-12 border-b border-zinc-200/80">
+              <div aria-hidden className="pointer-events-none absolute inset-0">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgba(48,40,138,0.07),transparent_55%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_40%_at_50%_100%,rgba(15,23,42,0.03),transparent_50%)]" />
+              </div>
+              <div className="relative container mx-auto px-4">
+                <PledgeCommitmentDialog onPledge={() => setPledgeSelectOpen(true)} />
+                <div className="mt-7 md:mt-8 w-full overflow-hidden rounded-2xl border-2 border-zinc-400 bg-gradient-to-b from-white to-primary/5/60 shadow-[0_12px_36px_-20px_rgba(15,23,42,0.35)]">
+                  <div className="flex flex-nowrap divide-x-2 divide-zinc-400">
+                    {STATS.map((s) => (
+                      <div
+                        key={s.label}
+                        className={`group flex-1 min-w-0 px-3 py-5 text-left transition-colors duration-200 hover:bg-primary/5${
+                          s.href ? " bg-primary/[0.04]" : ""
+                        }`}
+                      >
+                        <div className="font-display text-2xl md:text-3xl font-black text-primary whitespace-nowrap tabular-nums leading-none tracking-tight transition-transform duration-200 group-hover:scale-105 underline underline-offset-4 decoration-2">
+                          {s.value}
+                        </div>
+                        <div className="mt-2 text-[8px] md:text-[10px] uppercase tracking-[0.12em] text-zinc-600 font-semibold whitespace-nowrap leading-none">
+                          {s.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <CrisisUrgencySections />
+            <V1WelcomeClosing onPledge={() => setPledgeSelectOpen(true)} />
           </MainLayout>
         </div>
       </LeftSidebarProvider>

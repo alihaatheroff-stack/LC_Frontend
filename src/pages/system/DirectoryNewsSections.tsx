@@ -96,6 +96,19 @@ export const DirectoryEvolutionSection = ({ onPledge }: Props) => (
   />
 );
 
+export const SpherePlatformSection = ({ onPledge }: Props) => (
+  <PlatformFeatureBlock
+    title="Sphere"
+    body="Your Faith Network, Connected. Sphere is a safe space for believers to connect, share, and grow together. Build meaningful relationships across a global community guided by biblical values — relatives, acquaintances, and kingdom connections united as one Body."
+    ctaLabel="Enter Sphere"
+    ctaTo="/sphere"
+    imageSrc="/images/sphere.png"
+    imageAlt="Sphere — interconnected faith community network"
+    imageFirst={false}
+    onPledge={onPledge}
+  />
+);
+
 export const NewsPlatformSection = ({ onPledge }: Props) => (
   <PlatformFeatureBlock
     title="News"
@@ -104,7 +117,7 @@ export const NewsPlatformSection = ({ onPledge }: Props) => (
     ctaTo="/news"
     imageSrc="/images/news.jpg"
     imageAlt="Global good news network"
-    imageFirst={false}
+    imageFirst
     onPledge={onPledge}
   />
 );
@@ -117,7 +130,7 @@ export const AppStorePlatformSection = ({ onPledge }: Props) => (
     ctaTo="/app-store"
     imageSrc="/images/app-store.jfif"
     imageAlt="Faith-first curated app store"
-    imageFirst
+    imageFirst={false}
     onPledge={onPledge}
   />
 );
@@ -130,7 +143,7 @@ export const TreasuryPlatformSection = ({ onPledge }: Props) => (
     ctaTo="/treasury"
     imageSrc="/images/treasury.png"
     imageAlt="Treasury vault and financial oversight"
-    imageFirst={false}
+    imageFirst
     onPledge={onPledge}
   />
 );
@@ -143,7 +156,7 @@ export const CareerPlatformSection = ({ onPledge }: Props) => (
     ctaTo="/career"
     imageSrc="/images/career.png"
     imageAlt="Purpose-driven career growth"
-    imageFirst
+    imageFirst={false}
     onPledge={onPledge}
   />
 );
@@ -156,6 +169,19 @@ export const DatingPlatformSection = ({ onPledge }: Props) => (
     ctaTo="/soulmate"
     imageSrc="/images/dating.png"
     imageAlt="Values-centered dating connections"
+    imageFirst
+    onPledge={onPledge}
+  />
+);
+
+export const StreamPlatformSection = ({ onPledge }: Props) => (
+  <PlatformFeatureBlock
+    title="Stream"
+    body="Go Live With Purpose. Share worship, teaching, testimony, and community moments in real time — without the noise, compromise, or algorithms of secular platforms. Stream connects believers face-to-face across the globe for gatherings that build faith, not distraction."
+    ctaLabel="Start Streaming"
+    ctaTo="/video"
+    imageSrc="/images/stream.png"
+    imageAlt="Stream — live faith broadcasting"
     imageFirst={false}
     onPledge={onPledge}
   />

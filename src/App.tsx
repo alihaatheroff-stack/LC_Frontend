@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { HeaderVisibilityProvider } from "@/components/layout/HeaderVisibilityContext";
+import ScrollToTop from "@/components/ScrollToTop";
+import PlatformGuestPledgePrompt from "@/components/PlatformGuestPledgePrompt";
 import Index from "./pages/Index";
 import { Navigate } from "react-router-dom";
 import Auth from "./pages/Auth";
@@ -185,6 +187,8 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ScrollToTop />
+            <PlatformGuestPledgePrompt />
             <FloatingNotesProvider>
             <FloatingNotesOverlay />
             {/* <EdgePanel /> */}
@@ -427,6 +431,7 @@ const App = () => (
                 <Route path="/kids-teens" element={<KidsTeens />} />
                 <Route path="/elderly" element={<ElderlyWork />} />
                 <Route path="/marginalized" element={<MarginalizedWork />} />
+                <Route path="/video" element={<Videos />} />
                 <Route path="/videos" element={<Videos />} />
                 <Route path="/videos/upload" element={<VideoUpload />} />
                 <Route path="/videos/watch/:id" element={<VideoWatch />} />
