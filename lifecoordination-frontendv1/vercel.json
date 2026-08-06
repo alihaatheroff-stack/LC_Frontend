@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://api.lifecoordination.com/v1/:path*" },
+    { "source": "/v1", "destination": "/v1/index.html" },
+    { "source": "/v1/(.*)", "destination": "/v1/index.html" }
+  ]
+}
