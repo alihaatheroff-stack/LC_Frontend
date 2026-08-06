@@ -160,7 +160,7 @@ const Index = () => {
       description:
         "Stop wandering. Start growing. The System is your intelligent spiritual companion that guides you from where you are to where you're called to be. By understanding your unique background, current challenges, and goals, it creates a custom, step-by-step journey of learning, mentorship, and community. Begin your transformation now your personalized path starts with a single click.",
       cta: "Begin My Journey Now!",
-      path: "/system",
+      path: "/v1/",
     },
     {
       id: 2,
@@ -532,7 +532,14 @@ const Index = () => {
                     </p>
                     {platform.cta && (
                       <Button
-                        onClick={() => navigate(platform.path)}
+                        onClick={() => {
+                          // /v1 is a separate SPA (proxied); use full navigation
+                          if (platform.path.startsWith("/v1")) {
+                            window.location.href = platform.path;
+                            return;
+                          }
+                          navigate(platform.path);
+                        }}
                         variant="link"
                         className="text-[#30288a] hover:text-[#4938b8] font-semibold text-sm sm:text-base p-0 h-auto w-fit"
                       >

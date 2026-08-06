@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:v1": "npm --prefix lifecoordination-frontendv1 run dev",
     "build": "vite build",
+    "build:with-v1": "npm run build:v1 && vite build",
+    "build:v1": "npm --prefix lifecoordination-frontendv1 run build && node scripts/copy-v1-dist.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"

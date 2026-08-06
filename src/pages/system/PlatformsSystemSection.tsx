@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { LivePledgeActions } from "./LivePledgeActions";
 
@@ -35,13 +34,14 @@ const PlatformsSystemSection = ({ onPledge }: PlatformsSystemSectionProps) => {
               journey of learning, mentorship, and community. Begin your transformation now — your
               personalized path starts with a single click.
             </p>
-            <Link
-              to="/v1system"
+            {/* Full navigation into the separate v1 SPA (proxied at /v1) */}
+            <a
+              href="/v1/"
               className="mt-4 inline-flex items-center gap-1.5 text-base md:text-lg font-semibold text-primary hover:text-primary/80 transition-colors"
             >
               Begin My Journey Now!
               <ArrowUpRight className="h-5 w-5" />
-            </Link>
+            </a>
           </div>
         </div>
 
