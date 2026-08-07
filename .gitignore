@@ -13,6 +13,13 @@ dist-ssr
 *.local
 public/v1
 
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+lifecoordination-frontendv1/.env
+lifecoordination-frontendv1/.env.*
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

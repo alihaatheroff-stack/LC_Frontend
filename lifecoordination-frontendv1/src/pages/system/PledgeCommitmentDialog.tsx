@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -20,18 +20,6 @@ const PledgeCommitmentDialog = ({ onPledge }: PledgeCommitmentDialogProps) => {
   const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState<number>(50);
   const [signature, setSignature] = useState("");
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!localStorage.getItem(LS_KEY)) {
-      const t = setTimeout(() => {
-        if (onPledge) onPledge();
-        else setOpen(true);
-        localStorage.setItem(LS_KEY, "1");
-      }, 1200);
-      return () => clearTimeout(t);
-    }
-  }, [onPledge]);
 
   const handleClose = (next: boolean) => {
     setOpen(next);
