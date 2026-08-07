@@ -1,1 +1,0 @@
-ALTER TABLE public.field_tooltips ADD COLUMN faq_link TEXT DEFAULT NULL;
